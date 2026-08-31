@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — calm-precise, data archetype                      */
+/*  Accent: oklch(0.58 0.14 259) ≈ #4479cc                            */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* ---- primitive neutral ramp (cool, slightly tinted) ---- */
+  --neutral-0: oklch(99% 0.002 259);
+  --neutral-50: oklch(97% 0.004 259);
+  --neutral-100: oklch(94% 0.006 259);
+  --neutral-200: oklch(88% 0.01 259);
+  --neutral-300: oklch(78% 0.012 259);
+  --neutral-400: oklch(62% 0.015 259);
+  --neutral-500: oklch(48% 0.02 259);
+  --neutral-700: oklch(28% 0.02 259);
+  --neutral-900: oklch(16% 0.02 259);
+
+  /* ---- accent (ONE) ---- */
+  --brand-600: oklch(0.58 0.14 259);
+
+  /* ---- semantic status ---- */
+  --red-600: oklch(0.55 0.2 25);
+  --green-600: oklch(0.55 0.16 155);
+  --amber-500: oklch(0.65 0.14 85);
+
+  /* ---- semantic aliases — the ONLY names components touch ---- */
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-fg: var(--neutral-900);
+  --color-muted: var(--neutral-400);
+  --color-border: var(--neutral-200);
+  --color-accent: var(--brand-600);
+  --color-accent-fg: oklch(98% 0 0);
+  --color-ring: var(--brand-600);
+  --color-danger: var(--red-600);
+  --color-ok: var(--green-600);
+  --color-warn: var(--amber-500);
+
+  /* ---- sidebar tint ---- */
+  --color-sidebar: oklch(96% 0.008 259);
+
+  /* ---- radius ---- */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+
+  /* ---- font families ---- */
+  --font-geist-sans: "Geist Sans", "Geist", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base layer                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    font-feature-settings: "tnum" 1, "cv01" 1;
+  }
+
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-family: var(--font-geist-sans);
+  }
+
+  /* Visible focus ring — never outline:none alone */
+  *:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
