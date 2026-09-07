@@ -85,7 +85,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-`install.sh` wires up dependencies and loads seed records; after it runs the app has real data to show. The V codebase (52 files) is self-contained — no external services needed to evaluate it. Top-level layout: `src/`. Full setup details: [`INSTALL.md`](INSTALL.md).
+`install.sh` wires up dependencies and loads seed records; after it runs the app has real data to show. The V codebase (41 files) is self-contained — no external services needed to evaluate it. Top-level layout: `src/`. Full setup details: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
